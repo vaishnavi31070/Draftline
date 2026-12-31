@@ -1,0 +1,11 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Instrument+Sans:wght@400;500;600&family=Source+Serif+4:wght@400;700&display=swap');
+@import "tailwindcss";
+
+:root{--bg:#f4f7f7;--card:#fff;--ink:#14243b;--mute:#566579;--line:#dbe3e5;--brand:#0d6b63;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1724;--card:#182235;--ink:#e9eff5;--mute:#9fadc0;--line:#2b3950;--brand:#55c7b8;--on:#08211e}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1724;--card:#182235;--ink:#e9eff5;--mute:#9fadc0;--line:#2b3950;--brand:#55c7b8;--on:#08211e}
+@theme inline{--color-bg:var(--bg);--color-card:var(--card);--color-ink:var(--ink);--color-mute:var(--mute);--color-line:var(--line);--color-brand:var(--brand);--color-on:var(--on);--font-sans:'Instrument Sans',sans-serif;--font-display:'Bricolage Grotesque',sans-serif;--font-serif:'Source Serif 4',serif}
+body{background:var(--bg);color:var(--ink)}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media print{.noprint{display:none!important}body{background:#fff}.printable{display:block!important;position:static!important;max-height:none!important;overflow:visible!important}}
