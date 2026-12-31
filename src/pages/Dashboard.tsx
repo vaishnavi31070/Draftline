@@ -1,3 +1,4 @@
+import {supabase} from '../lib/supabase';
 import {useState} from 'react';
 import type {Resume,Row,View} from '../types/resume';
 import Btn from '../components/Btn';
@@ -14,7 +15,7 @@ export default function Dashboard({user,list,setView,open,persist,setAsk}:Props)
  return <div className="md:flex">
   <aside className="flex flex-wrap items-center gap-3 border-line bg-card p-5 md:min-h-screen md:w-60 md:flex-col md:items-stretch md:border-r">
    <Logo go={()=>setView('landing')}/><Btn kind="ghost" aria-current="page">My resumes</Btn><Btn onClick={()=>open(blank())}>New resume</Btn>
-   <div className="ml-auto text-sm md:ml-0 md:mt-auto"><b>{user.name}</b><p className="text-mute">{user.email}</p><button className="text-brand" onClick={()=>setView('landing')}>Log out</button></div></aside>
+   <div className="ml-auto text-sm md:ml-0 md:mt-auto"><b>{user.name}</b><p className="text-mute">{user.email}</p><button className="text-brand" onClick={()=>supabase.auth.signOut()}>Log out</button></div></aside>
   <main className="flex-1 p-5 md:p-10"><h1 className="font-display text-3xl">Welcome, {user.name.split(' ')[0]}</h1>
    <div className="my-6 max-w-sm"><Field label="Search resumes" type="search" value={q} onChange={setQ}/></div>
    {!found.length?<div className="rounded-2xl border border-dashed border-line p-12 text-center"><p className="mb-4">{q?'No resume title matches your search.':'You have no resumes yet.'}</p><Btn onClick={()=>q?setQ(''):open(blank())}>{q?'Clear search':'Create your first resume'}</Btn></div>:

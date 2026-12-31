@@ -11,5 +11,10 @@
 - Form sections: SECTIONS in src/data/sample.ts
 - Saving data: src/lib/storage.ts
 
+## Supabase setup
+1. Run supabase/schema.sql in the SQL Editor.
+2. Copy .env.example to .env.local and fill in both values.
+3. In Authentication > URL Configuration, set the Site URL to http://localhost:5173
+
 ## Not built yet
-Real login (the current one is a demo), a database, URL routing and deployment.
+URL routing and deployment.
